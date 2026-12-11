@@ -454,9 +454,9 @@ async function heroAndPages() {
     Array.from(select.options).some(o => o.value === a.getAttribute("data-service"))));
 
   // Scroll cue: the stub observer reports every section visible, so the first
-  // section in page order (services) is the current one.
+  // section in page order (about) is the current one.
   const cur = d.querySelectorAll("[data-spy].is-current");
-  ok("nav marks the section in view", cur.length === 1 && cur[0].getAttribute("data-spy") === "services" &&
+  ok("nav marks the section in view", cur.length === 1 && cur[0].getAttribute("data-spy") === "about" &&
     cur[0].getAttribute("aria-current") === "true");
   ok("Start a project closes the mobile menu", (() => {
     const btn = d.querySelector("[data-nav-toggle]"), nav = d.querySelector("[data-nav]");
