@@ -228,13 +228,14 @@ async function failurePath() {
   form.querySelector("#name").value = "Test Person";
   form.querySelector("#email").value = "test@example.com";
   form.querySelector("#message").value = "Hello";
+  const label = form.querySelector("button[type=submit]").textContent;
   form.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
   await new Promise(r => setTimeout(r, 30));
   const status = form.querySelector("[data-form-status]");
   ok("failure message shown", status.classList.contains("is-bad"), status.textContent);
   ok("failure message gives a fallback route", /clawengineering@gmail\.com/.test(status.textContent));
   ok("button restored after failure", !form.querySelector("button[type=submit]").disabled);
-  ok("button label restored", form.querySelector("button[type=submit]").textContent === "Send message");
+  ok("button label restored", form.querySelector("button[type=submit]").textContent === label);
 }
 
 /* ---- 8. Form: server rejects (non-ok response) ---- */
