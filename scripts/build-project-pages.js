@@ -130,18 +130,19 @@ function page(p, prev, next) {
     '<header class="masthead">\n' +
     '  <div class="shell masthead-inner">\n' +
     '    <a class="mark" href="../index.html">\n' +
-    '      <span class="mark-name">Caleb Lawson</span>\n' +
-    '      <span class="mark-sub">ElectroMechanical / Embedded</span>\n' +
-    "    </a>\n" +
+    '      <span class="mark-name">CLAW Engineering</span>\n' +
+    '      <span class="mark-sub">Caleb Lawson</span>\n' +
+    '    </a>\n' +
     '    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>\n' +
     '    <nav class="nav" id="site-nav" data-nav aria-label="Primary">\n' +
     '      <ul class="nav-list">\n' +
-    '        <li><a class="nav-link" href="../index.html">Home</a></li>\n' +
-    '        <li><a class="nav-link is-current" href="../projects.html">Projects</a></li>\n' +
-    '        <li><a class="nav-link" href="../services.html">Consulting</a></li>\n' +
-    '        <li><a class="nav-link" href="../index.html#contact">Contact</a></li>\n' +
-    "      </ul>\n" +
-    "    </nav>\n" +
+    '        <li><a class="nav-link" href="../index.html#services">Services</a></li>\n' +
+    '        <li><a class="nav-link is-current" href="../projects.html">Work</a></li>\n' +
+    '        <li><a class="nav-link" href="../index.html#why">Why CLAW</a></li>\n' +
+    '        <li><a class="nav-link" href="../index.html#about">About</a></li>\n' +
+    '        <li><a class="nav-cta" href="../index.html#contact">Start a project</a></li>\n' +
+    '      </ul>\n' +
+    '    </nav>\n' +
     "  </div>\n" +
     "</header>\n" +
     "\n" +
@@ -181,11 +182,11 @@ function page(p, prev, next) {
     "\n" +
     '<footer class="colophon">\n' +
     '  <div class="shell colophon-inner">\n' +
-    "    <span>&copy; <span data-year>2026</span> Caleb Lawson</span>\n" +
+    "    <span>&copy; <span data-year>2026</span> CLAW Engineering · Caleb Lawson</span>\n" +
     '    <div class="colophon-links">\n' +
     '      <a href="../index.html">Home</a>\n' +
     '      <a href="../projects.html">Projects</a>\n' +
-    '      <a href="../services.html">Consulting</a>\n' +
+    '      <a href="../index.html#services">Services</a>\n' +
     '      <a href="https://www.linkedin.com/in/caleblawson102/" target="_blank" rel="noopener">LinkedIn</a>\n' +
     "    </div>\n" +
     "    <span>Set in IBM Plex</span>\n" +
@@ -199,7 +200,7 @@ function page(p, prev, next) {
 }
 
 function sitemap(catalog) {
-  const urls = ["", "projects.html", "services.html"].map((u, i) => ({
+  const urls = ["", "projects.html"].map((u, i) => ({
     loc: SITE + u,
     priority: i === 0 ? "1.0" : "0.8"
   }));

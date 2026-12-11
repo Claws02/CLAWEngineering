@@ -1,7 +1,8 @@
 # clawengineering.com
 
 Personal site for Caleb Lawson — electrical and embedded systems engineer, Quincy, MA.
-Dual-track: an employment track (home, projects) and a CLAW Engineering consulting track.
+Services-first site for CLAW Engineering: one home page (services and rates, selected work,
+why CLAW, about, contact) plus the full project index.
 
 Static HTML/CSS/JS. No build step, no framework, no runtime dependencies. Open
 `index.html` in a browser and it works.
@@ -11,10 +12,10 @@ Static HTML/CSS/JS. No build step, no framework, no runtime dependencies. Open
 ## Files
 
 ```
-index.html              Home — title sheet, background, experience, featured work, contact
+index.html              Home — hero, services + rates, featured work, why CLAW, about, contact
 projects.html           Full project index with discipline filters and sort
 projects/<id>.html      One standalone page per project — GENERATED, do not edit
-services.html           CLAW Engineering consulting
+services.html           Redirect stub: forwards old links to index.html#services
 404.html                Not-found page
 assets/css/site.css     The entire design system
 assets/js/projects.js   Project catalog — the only file you edit to add work
@@ -132,9 +133,12 @@ service and serves nothing in its place.
       `https://clawengineering.com` across those five files.
 - [ ] **Replace the generated plates with real photographs** as you get them. See
       "Project plates" above.
-- [ ] **Decide on the public email.** `calebtlawson@gmail.com` appears on the contact page
-      and in the form's failure message (`assets/js/site.js`). Swap both for the branded
-      address once email routing is up.
+- [x] **Public email.** The site uses `clawengineering@gmail.com` (contact section and the
+      form's failure message in `assets/js/site.js`). Swap for a domain address once email
+      routing is up.
+- [ ] **Regenerate `assets/img/og.png`** from `scripts/og-card.html` (screenshot at
+      1200×630). The HTML source is updated; the PNG still shows the old job-seeking card.
+- [ ] **Keep the rates in `index.html` in step with the rate card** in the CLAW Drive.
 - [ ] **Link the IEEE paper** — the DOI, and optionally the *accepted manuscript*
       (post-review, pre-IEEE-formatting) with IEEE's copyright notice and the DOI on it.
       Never the IEEE-formatted PDF from Xplore. The slot is commented out in

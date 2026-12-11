@@ -232,7 +232,7 @@ async function failurePath() {
   await new Promise(r => setTimeout(r, 30));
   const status = form.querySelector("[data-form-status]");
   ok("failure message shown", status.classList.contains("is-bad"), status.textContent);
-  ok("failure message gives a fallback route", /calebtlawson@gmail\.com/.test(status.textContent));
+  ok("failure message gives a fallback route", /clawengineering@gmail\.com/.test(status.textContent));
   ok("button restored after failure", !form.querySelector("button[type=submit]").disabled);
   ok("button label restored", form.querySelector("button[type=submit]").textContent === "Send message");
 }
@@ -426,17 +426,43 @@ async function sorting() {
 async function heroAndPages() {
   console.log("\n[17] Hero, services and generated pages");
   const w = await loadReady("index.html");
-  const tracks = w.document.querySelectorAll(".tracks .track");
-  ok("hero offers both tracks", tracks.length === 2 &&
-    w.document.querySelector(".track-hire") && w.document.querySelector(".track-claw"));
-  ok("résumé is reachable from the hero",
-    w.document.querySelector('.hero a[href="assets/docs/caleb-lawson-resume.pdf"]') !== null);
-  ok("both forms carry the honeypot", ["index.html", "services.html"].every(f =>
-    /name="_gotcha"/.test(fs.readFileSync(path.join(ROOT, f), "utf8"))));
+  const d = w.document;
+  ok("home leads with services: hero, then services, work, why, about, contact in that order",
+    ["services", "work", "why", "about", "contact"].map(id => d.getElementById(id))
+      .every((el, i, a) => el && (i === 0 || a[i - 1].compareDocumentPosition(el) & 4)));
+  ok("hero has a Start a project call to action",
+    d.querySelector('.hero a.btn[href="#contact"]') !== null);
+  ok("nav keeps a Start a project button", d.querySelector('.nav-cta[href="#contact"]') !== null);
+  ok("four services, each with an icon, prices and an ask link",
+    d.querySelectorAll(".svc").length === 4 &&
+    Array.from(d.querySelectorAll(".svc")).every(s =>
+      s.querySelector(".svc-icon") && s.querySelectorAll(".svc-price dd").length >= 3 &&
+      s.querySelector('.svc-go[href="#contact"][data-service]')));
+  ok("job-hunting track is gone", !d.querySelector(".tracks") && !/open to full-time/i.test(d.body.textContent));
+  ok("electrical service says drawings are not PE-stamped", /not stamped by a Professional Engineer/.test(
+    d.getElementById("svc-electrical").textContent));
 
-  const s = await loadReady("services.html");
-  ok("services page boots without the catalog", s.document.querySelector("[data-form]") && !/projects\.js/.test(
-    fs.readFileSync(path.join(ROOT, "services.html"), "utf8")));
+  // "Ask about this" preselects the matching service in the form.
+  const select = d.querySelector("[data-service-select]");
+  d.querySelector('#svc-electrical .svc-go').dispatchEvent(new w.Event("click", { bubbles: true }));
+  ok("ask link preselects its service", select.value === "Electrical design support", select.value);
+  ok("every ask link matches a form option", Array.from(d.querySelectorAll("[data-service]")).every(a =>
+    Array.from(select.options).some(o => o.value === a.getAttribute("data-service"))));
+
+  // Scroll cue: the stub observer reports every section visible, so the first
+  // section in page order (services) is the current one.
+  const cur = d.querySelectorAll("[data-spy].is-current");
+  ok("nav marks the section in view", cur.length === 1 && cur[0].getAttribute("data-spy") === "services" &&
+    cur[0].getAttribute("aria-current") === "true");
+  ok("Start a project closes the mobile menu", (() => {
+    const btn = d.querySelector("[data-nav-toggle]"), nav = d.querySelector("[data-nav]");
+    btn.dispatchEvent(new w.Event("click", { bubbles: true }));
+    d.querySelector(".nav-cta").dispatchEvent(new w.Event("click", { bubbles: true }));
+    return !nav.classList.contains("is-open");
+  })());
+  ok("form carries the honeypot", /name="_gotcha"/.test(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")));
+  ok("old services page forwards to the services section",
+    /url=index\.html#services/.test(fs.readFileSync(path.join(ROOT, "services.html"), "utf8")));
 
   const { build } = require("./scripts/build-project-pages.js");
   const files = build();

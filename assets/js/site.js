@@ -22,7 +22,7 @@
     });
 
     nav.addEventListener("click", function (e) {
-      if (e.target.closest(".nav-link") && nav.classList.contains("is-open")) {
+      if (e.target.closest(".nav-link, .nav-cta") && nav.classList.contains("is-open")) {
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
         toggle.textContent = "Menu";
@@ -498,7 +498,7 @@
           say("Message sent. You will hear back within two business days.", true);
         })
         .catch(function () {
-          say("That did not send. Email calebtlawson@gmail.com directly and it will get through.", false);
+          say("That did not send. Email clawengineering@gmail.com directly and it will get through.", false);
         })
         .then(function () {
           if (button) {
@@ -506,6 +506,52 @@
             button.textContent = original;
           }
         });
+    });
+  }
+
+  /* ---------- Section cues: nav follows the section in view ---------- */
+  function initScrollSpy() {
+    var links = document.querySelectorAll("[data-spy]");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    var byId = {};
+    Array.prototype.forEach.call(links, function (a) { byId[a.getAttribute("data-spy")] = a; });
+    var sections = Object.keys(byId)
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    var visible = {};
+
+    function mark() {
+      var current = null;
+      sections.forEach(function (sec) { if (visible[sec.id] && !current) current = sec.id; });
+      Array.prototype.forEach.call(links, function (a) {
+        var on = a.getAttribute("data-spy") === current;
+        a.classList.toggle("is-current", on);
+        if (on) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+        mark();
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    sections.forEach(function (sec) { io.observe(sec); });
+  }
+
+  /* ---------- "Ask about this" preselects the service in the form ---------- */
+  function initServicePicker() {
+    var select = document.querySelector("[data-service-select]");
+    if (!select) return;
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest("[data-service]");
+      if (!link) return;
+      var want = link.getAttribute("data-service");
+      Array.prototype.forEach.call(select.options, function (o) {
+        if (o.value === want || o.text === want) select.value = o.value || o.text;
+      });
     });
   }
 
@@ -525,6 +571,8 @@
     initSort();
     initModal(catalog);
     initForm();
+    initServicePicker();
+    initScrollSpy();
     initYear();
     fitPlates(document);   /* standalone project pages render plates in the HTML */
     Array.prototype.forEach.call(document.querySelectorAll("img[data-guard]"), guardImage);
