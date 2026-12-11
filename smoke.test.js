@@ -428,9 +428,12 @@ async function heroAndPages() {
   console.log("\n[17] Hero, services and generated pages");
   const w = await loadReady("index.html");
   const d = w.document;
-  ok("home leads with services: hero, then services, work, why, about, contact in that order",
-    ["services", "work", "why", "about", "contact"].map(id => d.getElementById(id))
+  ok("home opens with About, then services, work, why, contact in that order",
+    ["about", "services", "work", "why", "contact"].map(id => d.getElementById(id))
       .every((el, i, a) => el && (i === 0 || a[i - 1].compareDocumentPosition(el) & 4)));
+  ok("the opening section is About, with the portrait and the h1",
+    d.querySelector("main > section").id === "about" &&
+    d.querySelector("#about .portrait") !== null && d.querySelector("#about h1") !== null);
   ok("hero has a Start a project call to action",
     d.querySelector('.hero a.btn[href="#contact"]') !== null);
   ok("nav keeps a Start a project button", d.querySelector('.nav-cta[href="#contact"]') !== null);

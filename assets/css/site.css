@@ -1627,3 +1627,11 @@ ol.steps { list-style: none; }
   padding: 0.7rem 0.8rem;
 }
 .field select:focus { border-color: var(--blue); outline: none; }
+
+/* About-first opening (Dec 2026): portrait beside the introduction */
+.about-hero { align-items: start; }
+.about-hero .portrait-wrap { margin-top: 0.4rem; }
+.about-hero .hero-statement { max-width: 24ch; }
+.about-hero .hero-lede { max-width: 62ch; margin-bottom: 2rem; }
+.about-links { margin-top: 1.25rem; font-family: var(--mono); font-size: var(--fs-xs); color: var(--graphite); }
+.about-links a { color: var(--blue); }

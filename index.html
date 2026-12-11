@@ -58,17 +58,17 @@
 
 <header class="masthead">
   <div class="shell masthead-inner">
-    <a class="mark" href="#top">
+    <a class="mark" href="#about">
       <span class="mark-name">CLAW Engineering</span>
       <span class="mark-sub">Caleb Lawson</span>
     </a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" data-nav aria-label="Primary">
       <ul class="nav-list">
+        <li><a class="nav-link" href="#about" data-spy="about">About</a></li>
         <li><a class="nav-link" href="#services" data-spy="services">Services</a></li>
         <li><a class="nav-link" href="#work" data-spy="work">Work</a></li>
         <li><a class="nav-link" href="#why" data-spy="why">Why CLAW</a></li>
-        <li><a class="nav-link" href="#about" data-spy="about">About</a></li>
         <li><a class="nav-cta" href="#contact" data-spy="contact">Start a project</a></li>
       </ul>
     </nav>
@@ -77,34 +77,52 @@
 
 <main id="main">
 
-  <!-- ===== Hero: who, what, next step ===== -->
-  <section class="hero" id="top">
+  <!-- ===== About first: who, what, next step ===== -->
+  <section class="hero" id="about">
     <div class="hero-frame plot-h" aria-hidden="true"></div>
-    <div class="shell hero-inner">
-      <p class="hero-eyebrow">CLAW Engineering &nbsp;·&nbsp; Quincy, Massachusetts</p>
+    <div class="shell hero-inner about about-hero">
+      <figure class="portrait-wrap">
+        <img class="portrait" src="assets/img/portrait.jpg" alt="Caleb Lawson" decoding="async" data-guard>
+      </figure>
+      <div>
+        <p class="hero-eyebrow">CLAW Engineering &nbsp;·&nbsp; Quincy, Massachusetts</p>
 
-      <h1 class="hero-name hero-statement">
-        Drones, embedded systems and electrical design.
-        <em>Built, tested and documented by one engineer.</em>
-      </h1>
+        <h1 class="hero-name hero-statement">
+          Hi, I'm Caleb Lawson.
+          <em>I build drones, embedded systems and electrical designs, and document them so you can run them.</em>
+        </h1>
 
-      <p class="hero-lede">
-        I'm Caleb Lawson, an electrical and computer engineer and FAA Part&nbsp;107 pilot.
-        You get a fixed scope and a clear price before any work starts, and a handoff
-        you can maintain without me.
-      </p>
+        <div class="prose hero-lede">
+          <p>
+            I'm an electrical and computer engineer (M.S. ECE, Wentworth, 2026) and an FAA&nbsp;Part&nbsp;107 pilot.
+            By day I work as an applications engineer on drone systems. Before that I designed electrical
+            systems for commercial buildings and interned at Walt Disney Imagineering.
+          </p>
+          <p>
+            CLAW Engineering is where I take on outside projects: a fixed scope and a clear price before any
+            work starts, and a handoff you can maintain without me. I got into this because a talking trash
+            can at Disney World convinced me a machine could have a personality, and I still build for that feeling.
+          </p>
+        </div>
 
-      <div class="hero-actions">
-        <a class="btn" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost" href="#services">See services and rates</a>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="#services">See services and rates</a>
+        </div>
+
+        <ul class="proof-strip" aria-label="Credentials">
+          <li><span class="proof-key">Published</span> IEEE/SICE SII 2026</li>
+          <li><span class="proof-key">Licensed</span> FAA Part 107 pilot</li>
+          <li><span class="proof-key">Degree</span> M.S. Electrical &amp; Computer Eng.</li>
+          <li><span class="proof-key">First call</span> Free, 30 minutes</li>
+        </ul>
+
+        <p class="about-links">
+          <a href="https://www.linkedin.com/in/caleblawson102/" target="_blank" rel="noopener">LinkedIn</a>
+          <span aria-hidden="true">&nbsp;·&nbsp;</span>
+          <a href="assets/docs/caleb-lawson-resume.pdf">Résumé (PDF)</a>
+        </p>
       </div>
-
-      <ul class="proof-strip" aria-label="Credentials">
-        <li><span class="proof-key">Published</span> IEEE/SICE SII 2026</li>
-        <li><span class="proof-key">Licensed</span> FAA Part 107 pilot</li>
-        <li><span class="proof-key">Degree</span> M.S. Electrical &amp; Computer Eng.</li>
-        <li><span class="proof-key">First call</span> Free, 30 minutes</li>
-      </ul>
     </div>
   </section>
 
@@ -252,42 +270,11 @@
     </div>
   </section>
 
-  <!-- ===== 04 About ===== -->
-  <section class="sheet sheet-tinted" id="about">
-    <div class="shell">
-      <div class="about reveal">
-        <figure class="portrait-wrap">
-          <img class="portrait" src="assets/img/portrait.jpg" alt="Caleb Lawson" loading="lazy" decoding="async" data-guard>
-        </figure>
-        <div>
-          <p class="sheet-no">04 &nbsp;·&nbsp; About</p>
-          <h2 class="sheet-title">Hi, I'm Caleb</h2>
-          <div class="prose">
-            <p>
-              I'm an electrical and computer engineer in Quincy, MA (M.S. ECE, Wentworth, 2026).
-              By day I work as an applications engineer on drone systems. Before that I designed
-              electrical systems for commercial buildings and interned at Walt Disney Imagineering.
-            </p>
-            <p>
-              CLAW Engineering is where I take on outside projects. I got into this because a
-              talking trash can at Disney World convinced me a machine could have a personality,
-              and I still build for that feeling.
-            </p>
-          </div>
-          <p class="sheet-actions">
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/caleblawson102/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-ghost" href="assets/docs/caleb-lawson-resume.pdf">Résumé (PDF)</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 05 Contact ===== -->
+  <!-- ===== 04 Contact ===== -->
   <section class="sheet" id="contact">
     <div class="shell">
       <div class="sheet-head reveal">
-        <p class="sheet-no">05 &nbsp;·&nbsp; Contact</p>
+        <p class="sheet-no">04 &nbsp;·&nbsp; Contact</p>
         <h2 class="sheet-title">Tell me what you're building</h2>
         <p class="sheet-lede">A sentence on the problem and your deadline is enough. I reply within two business days.</p>
       </div>

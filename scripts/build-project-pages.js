@@ -136,10 +136,10 @@ function page(p, prev, next) {
     '    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>\n' +
     '    <nav class="nav" id="site-nav" data-nav aria-label="Primary">\n' +
     '      <ul class="nav-list">\n' +
+    '        <li><a class="nav-link" href="../index.html#about">About</a></li>\n' +
     '        <li><a class="nav-link" href="../index.html#services">Services</a></li>\n' +
     '        <li><a class="nav-link is-current" href="../projects.html">Work</a></li>\n' +
     '        <li><a class="nav-link" href="../index.html#why">Why CLAW</a></li>\n' +
-    '        <li><a class="nav-link" href="../index.html#about">About</a></li>\n' +
     '        <li><a class="nav-cta" href="../index.html#contact">Start a project</a></li>\n' +
     '      </ul>\n' +
     '    </nav>\n' +
