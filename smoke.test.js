@@ -498,6 +498,13 @@ function staticChecks() {
   const used = new Set((css.match(/var\((--[a-z0-9-]+)/g) || []).map(v => v.slice(4)));
   const undef = [...used].filter(v => !defined.has(v));
   ok("every CSS custom property used is defined", undef.length === 0, undef.join(", "));
+  // Phone layout guards: a bare 1fr track or a fixed-px grid minimum can force
+  // a column wider than a phone (the About column spilled on iPhone, Dec 2026).
+  const bare1fr = (css.match(/grid-template-columns:[^;]*/g) || [])
+    .filter(r => /(^|[\s:(,])1fr/.test(r.replace(/minmax\([^()]*(\([^()]*\))?[^()]*\)/g, "")));
+  ok("no grid column uses a bare 1fr track", bare1fr.length === 0, bare1fr.join(" | "));
+  const fixedMin = css.match(/minmax\(\d+px,\s*1fr\)/g) || [];
+  ok("auto-fit grids never ask for more than the screen width", fixedMin.length === 0, fixedMin.join(" | "));
 
   const tok = n => (css.match(new RegExp("--" + n + ":\\s*(#[0-9a-f]{6})", "i")) || [])[1];
   const lum = hex => {

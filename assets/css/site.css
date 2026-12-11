@@ -333,7 +333,7 @@ button { font: inherit; color: inherit; }
 /* Dual-track selector — the fork */
 .tracks {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
   gap: 1px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
@@ -433,7 +433,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 420px) {
-  .titleblock { grid-template-columns: 1fr; }
+  .titleblock { grid-template-columns: minmax(0, 1fr); }
 }
 
 .tb-cell {
@@ -466,7 +466,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 860px) {
-  .split { grid-template-columns: 1fr; }
+  .split { grid-template-columns: minmax(0, 1fr); }
 }
 
 .prose p + p { margin-top: 1.15rem; }
@@ -504,7 +504,7 @@ button { font: inherit; color: inherit; }
 
 .fact {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: 120px minmax(0, 1fr);
   gap: 1rem;
   padding-block: 0.7rem;
   border-bottom: 1px solid var(--hairline);
@@ -521,7 +521,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 520px) {
-  .fact { grid-template-columns: 1fr; gap: 0.15rem; }
+  .fact { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
 }
 
 /* ---------- 7. Experience register ---------- */
@@ -569,7 +569,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 860px) {
-  .entry { grid-template-columns: 1fr; gap: 0.5rem; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .entry-tags { margin-top: 0.4rem; }
 }
 
@@ -637,7 +637,7 @@ button { font: inherit; color: inherit; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(288px, 100%), 1fr));
   gap: 1px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
@@ -662,7 +662,7 @@ button { font: inherit; color: inherit; }
 .grid-featured .card-title { font-size: 1.35rem; }
 
 @media (max-width: 720px) {
-  .grid-featured { grid-template-columns: 1fr; }
+  .grid-featured { grid-template-columns: minmax(0, 1fr); }
 }
 
 .card-figure {
@@ -832,7 +832,7 @@ button { font: inherit; color: inherit; }
 
 .plates {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));   /* two up: plates are evidence, not thumbnails */
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));   /* two up: plates are evidence, not thumbnails */
   gap: 1rem;
   margin-bottom: 2rem;
 }
@@ -850,7 +850,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* One plate on its own gets the full width instead of a lone thumbnail. */
-.plates.is-single { grid-template-columns: 1fr; }
+.plates.is-single { grid-template-columns: minmax(0, 1fr); }
 .plates.is-single .plate-img { aspect-ratio: 16 / 10; }
 
 /* Every plate opens at full size — they are the evidence, and at grid size
@@ -901,7 +901,7 @@ button { font: inherit; color: inherit; }
 
 .note {
   display: grid;
-  grid-template-columns: 168px 1fr;
+  grid-template-columns: 168px minmax(0, 1fr);
   gap: 1.25rem;
   padding-block: 1.05rem;
   border-bottom: 1px solid var(--hairline);
@@ -919,7 +919,7 @@ button { font: inherit; color: inherit; }
 .note dd { font-size: var(--fs-sm); color: var(--ink); }
 
 @media (max-width: 620px) {
-  .note { grid-template-columns: 1fr; gap: 0.25rem; }
+  .note { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
 }
 
 /* ---------- 9b. Publication plate ----------
@@ -1009,7 +1009,7 @@ button { font: inherit; color: inherit; }
 
 .paper-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   border: 1px solid var(--hairline-2);
   background: var(--hairline-2);
   gap: 1px;
@@ -1033,7 +1033,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 620px) {
-  .paper { grid-template-columns: 1fr; }
+  .paper { grid-template-columns: minmax(0, 1fr); }
   .paper-stamp {
     flex-direction: row;
     gap: 0.75rem;
@@ -1047,7 +1047,7 @@ button { font: inherit; color: inherit; }
 /* ---------- 10. Capabilities ---------- */
 .caps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 1px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
@@ -1121,13 +1121,13 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 860px) {
-  .offer { grid-template-columns: 40px 1fr; }
+  .offer { grid-template-columns: 40px minmax(0, 1fr); }
   .offer-for { grid-column: 2; }
 }
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
@@ -1428,7 +1428,7 @@ button { font: inherit; color: inherit; }
 
   .sheet-head { margin-bottom: 1.75rem; }
   .cap { padding: 1.25rem 1.1rem; }
-  .offer { grid-template-columns: 32px 1fr; gap: 0.75rem; }
+  .offer { grid-template-columns: 32px minmax(0, 1fr); gap: 0.75rem; }
 }
 
 /* Standalone sheets: Sheet and Year sit side by side, Discipline spans —
@@ -1462,7 +1462,7 @@ button { font: inherit; color: inherit; }
 
 .proof-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
   gap: 1px;
   background: var(--hairline-2);
   border: 1px solid var(--hairline-2);
@@ -1513,7 +1513,7 @@ button { font: inherit; color: inherit; }
   background: var(--hairline);
   border: 1px solid var(--hairline);
 }
-@media (max-width: 760px) { .svc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .svc {
   background: var(--paper);
@@ -1573,7 +1573,7 @@ button { font: inherit; color: inherit; }
 /* Why CLAW */
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 1px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
@@ -1612,7 +1612,7 @@ ol.steps { list-style: none; }
 .about .sheet-no { margin-bottom: 0.75rem; }
 .about .sheet-title { margin-bottom: 1.1rem; }
 @media (max-width: 700px) {
-  .about { grid-template-columns: 1fr; }
+  .about { grid-template-columns: minmax(0, 1fr); }
   .about .portrait-wrap { max-width: 220px; }
 }
 
@@ -1635,3 +1635,20 @@ ol.steps { list-style: none; }
 .about-hero .hero-lede { max-width: 62ch; margin-bottom: 2rem; }
 .about-links { margin-top: 1.25rem; font-family: var(--mono); font-size: var(--fs-xs); color: var(--graphite); }
 .about-links a { color: var(--blue); }
+
+/* Phones and tablets (Dec 2026 fix). A plain 1fr track grows to its widest
+   child's minimum size, and the credential strip asks for four 170px columns
+   when measured that way, so the About column was wider than an iPhone and
+   the body's overflow clip cut the text off at the right edge. Every track
+   here may shrink to the screen, auto-fit grids never ask for more than the
+   screen (a 288px card was wider than a 320px phone), and long words wrap. */
+.about > *, .svc-grid > *, .why-grid > *, .steps > * { min-width: 0; }
+.hero-name, .prose, .svc, .why, .step, .proof-strip li, .channel { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .about-hero { gap: 1.5rem; }
+  .about-hero .portrait-wrap { max-width: 180px; margin-top: 0; }
+}
+@media (max-width: 420px) {
+  .hero-actions .btn { flex: 1 1 100%; justify-content: center; min-height: 48px; }
+  .about-hero .hero-statement { font-size: 2rem; }
+}
