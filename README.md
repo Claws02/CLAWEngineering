@@ -3,6 +3,8 @@
 Personal site for Caleb Lawson — electrical and embedded systems engineer, Quincy, MA.
 Dual-track: an employment track (home, projects) and a CLAW Engineering consulting track.
 
+Where things stand and what's next: [`docs/STATUS.md`](docs/STATUS.md). What was done: [`docs/LOG.md`](docs/LOG.md).
+
 Static HTML/CSS/JS. No build step, no framework, no runtime dependencies. Open
 `index.html` in a browser and it works.
 
